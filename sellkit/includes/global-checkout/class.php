@@ -207,11 +207,14 @@ class Checkout
 		}
 
 		if (! empty($optimization_data) && CheckoutStep::apply_coupon_validation($optimization_data)) {
+			// Keep the notices already queued (Smart Alerts among them); drop only the messages of the coupons applied below.
+			$queued_notices = wc_get_notices();
+
 			foreach ($optimization_data['auto_apply_coupons'] as $auto_apply_coupon) {
 				wc()->cart->add_discount(get_the_title($auto_apply_coupon['value']));
 			}
 
-			wc_clear_notices();
+			wc_set_notices($queued_notices);
 		}
 
 		$header_footer_templates = get_post_meta(intval($funnel_id), self::SELLKIT_GLOBAL_CHECKOUT_HEADER_FOOTER_TEMPLATE, true);

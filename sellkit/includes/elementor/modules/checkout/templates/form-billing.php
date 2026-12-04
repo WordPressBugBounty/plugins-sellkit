@@ -23,6 +23,7 @@ defined( 'ABSPATH' ) || exit;
 $shipping_destination = get_option( 'woocommerce_ship_to_destination', true );
 $section_title        = esc_html__( 'Billing details', 'sellkit' );
 $border_top           = '';
+$billing_method       = 'same' === apply_filters( 'sellkit_checkout_default_billing_method', 'diff' ) ? 'same' : 'diff';
 
 if ( 'billing_only' === $shipping_destination ) {
 	$section_title = esc_html__( 'Billing & Shipping', 'sellkit' );
@@ -44,7 +45,7 @@ if ( 'billing_only' === $shipping_destination ) {
 	<div class="billing-method" >
 		<div>
 			<label class="wrp method-a">
-				<input type="radio" value="same" name="billing-method" class="sellkit-billing-method-a" >
+				<input type="radio" value="same" name="billing-method" class="sellkit-billing-method-a" <?php checked( 'same', $billing_method ); ?> >
 				<span class="checkmark"></span>
 				<span class="labels"><?php echo esc_html__( 'Same as shipping address', 'sellkit' ); ?></span>
 			</label>
@@ -52,7 +53,7 @@ if ( 'billing_only' === $shipping_destination ) {
 		<hr>
 		<div>
 			<label class="wrp method-b">
-				<input type="radio" value="diff" name="billing-method" class="sellkit-billing-method-b" <?php checked( true ); ?> >
+				<input type="radio" value="diff" name="billing-method" class="sellkit-billing-method-b" <?php checked( 'diff', $billing_method ); ?> >
 				<span class="checkmark"></span>
 				<span class="labels"><?php echo esc_html__( 'Use a different billing address', 'sellkit' ); ?></span>
 			</label>

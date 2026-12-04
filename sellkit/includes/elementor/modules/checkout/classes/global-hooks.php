@@ -362,6 +362,9 @@ class Global_Hooks {
 		self::apply_discounted_prices( wc()->cart, $funnel_id, 'bumps' );
 
 		if ( Checkout::apply_coupon_validation( $optimization_data ) ) {
+			// Keep the notices already queued (Smart Alerts among them); drop only the messages of the coupons applied below.
+			$queued_notices = wc_get_notices();
+
 			WC()->cart->remove_coupons();
 
 			foreach ( $optimization_data['auto_apply_coupons'] as $auto_apply_coupon ) {
@@ -371,7 +374,7 @@ class Global_Hooks {
 				wc()->cart->add_discount( get_the_title( $auto_apply_coupon['value'] ) );
 			}
 
-			wc_clear_notices();
+			wc_set_notices( $queued_notices );
 		}
 	}
 
@@ -557,6 +560,16 @@ class Global_Hooks {
 		foreach ( $default_billing_fields as $field => $details ) {
 			if ( ! in_array( $field, $widget_billing_field, true ) && 'billing_email' !== $field ) {
 				unset( $data[ $field ] );
+			}
+		}
+
+		// "Same as shipping address": the hidden billing fields were copied from the shipping fields only when the option was
+		// clicked, so a shipping address typed afterwards never reached them. Copy the posted shipping address again.
+		if ( 'same' === filter_input( INPUT_POST, 'billing-method', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) {
+			foreach ( [ 'first_name', 'last_name', 'address_1', 'address_2', 'country', 'state', 'postcode', 'city', 'phone' ] as $part ) {
+				if ( array_key_exists( 'billing_' . $part, $data ) && array_key_exists( 'shipping_' . $part, $data ) ) {
+					$data[ 'billing_' . $part ] = $data[ 'shipping_' . $part ];
+				}
 			}
 		}
 
@@ -1304,6 +1317,9 @@ class Global_Hooks {
 		$optimization_data = ! empty( $funnel_data['data']['optimization'] ) ? $funnel_data['data']['optimization'] : '';
 
 		if ( Checkout::apply_coupon_validation( $optimization_data ) ) {
+			// Keep the notices already queued (Smart Alerts among them); drop only the messages of the coupons applied below.
+			$queued_notices = wc_get_notices();
+
 			WC()->cart->remove_coupons();
 
 			foreach ( $optimization_data['auto_apply_coupons'] as $auto_apply_coupon ) {
@@ -1313,7 +1329,7 @@ class Global_Hooks {
 				wc()->cart->add_discount( get_the_title( $auto_apply_coupon['value'] ) );
 			}
 
-			wc_clear_notices();
+			wc_set_notices( $queued_notices );
 		}
 	}
 

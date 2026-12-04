@@ -63,6 +63,10 @@
 		"billingDescriptionText": {
 			"type": "string",
 			"default": "Select the address that matches your card or payment method."
+		},
+		"billingMethodDefault": {
+			"type": "string",
+			"default": "diff"
 		}
 	},
 	"parent": [

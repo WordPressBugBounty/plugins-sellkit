@@ -194,6 +194,9 @@ class Checkout {
 		}
 
 		if ( self::apply_coupon_validation( $optimization_data ) ) {
+			// Keep the notices already queued (Smart Alerts among them); drop only the messages of the coupons applied below.
+			$queued_notices = wc_get_notices();
+
 			foreach ( $optimization_data['auto_apply_coupons'] as $auto_apply_coupon ) {
 
 				if ( ! empty( $auto_apply_coupon_cookie_value ) && in_array( $auto_apply_coupon['label'], $auto_apply_coupon_cookie_value, true ) ) {
@@ -202,7 +205,7 @@ class Checkout {
 				wc()->cart->add_discount( get_the_title( $auto_apply_coupon['value'] ) );
 			}
 
-			wc_clear_notices();
+			wc_set_notices( $queued_notices );
 		}
 	}
 

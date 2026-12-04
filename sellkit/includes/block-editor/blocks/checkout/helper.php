@@ -80,6 +80,9 @@ class Helper {
 		// Modify checkout order-review item.
 		add_action( 'sellkit-block-one-page-checkout-custom-order-item', [ $this, 'modify_checkout_order_item' ], 1, 4 );
 
+		// "Same as shipping address": billing comes from the posted shipping address.
+		add_filter( 'woocommerce_checkout_posted_data', [ $this, 'copy_shipping_to_billing' ] );
+
 		// Validate user defined fields.
 		add_action( 'woocommerce_checkout_process', [ $this, 'validate_user_defined_fields' ] );
 
@@ -297,13 +300,16 @@ class Helper {
 		$this->apply_discounted_prices( wc()->cart, $funnel_id, 'bumps' );
 
 		if ( Checkout::apply_coupon_validation( $optimization_data ) ) {
+			// Keep the notices already queued (Smart Alerts among them); drop only the messages of the coupons applied below.
+			$queued_notices = wc_get_notices();
+
 			WC()->cart->remove_coupons();
 
 			foreach ( $optimization_data['auto_apply_coupons'] as $auto_apply_coupon ) {
 				wc()->cart->add_discount( get_the_title( $auto_apply_coupon['value'] ) );
 			}
 
-			wc_clear_notices();
+			wc_set_notices( $queued_notices );
 		}
 	}
 
@@ -493,6 +499,45 @@ class Helper {
 		wp_set_current_user( $result->ID );
 
 		wp_send_json_success();
+	}
+
+	/**
+	 * Copies the posted shipping address into billing when the customer picked "Same as shipping address".
+	 *
+	 * The hidden billing fields were filled from the shipping fields only when the option was clicked, so a shipping
+	 * address typed afterwards, or billing restored from an earlier visit, went into the order instead. The block form
+	 * posts no ship_to_different_address, so WooCommerce has already replaced the shipping fields in $data with the
+	 * billing ones; the address is read from the request instead.
+	 *
+	 * @since 2.9.0
+	 * @param array $data Posted checkout data.
+	 * @return array
+	 */
+	public function copy_shipping_to_billing( $data ) {
+		if (
+			'same' !== filter_input( INPUT_POST, 'billing-method', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ||
+			empty( filter_input( INPUT_POST, 'sellkit_current_page_id', FILTER_SANITIZE_NUMBER_INT ) )
+		) {
+			return $data;
+		}
+
+		foreach ( [ 'first_name', 'last_name', 'address_1', 'address_2', 'country', 'state', 'postcode', 'city', 'phone' ] as $part ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce checks the checkout nonce before it reads posted data.
+			if ( ! isset( $_POST[ 'shipping_' . $part ] ) ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by wc_clean().
+			$value = wc_clean( wp_unslash( $_POST[ 'shipping_' . $part ] ) );
+
+			$data[ 'shipping_' . $part ] = $value;
+
+			if ( array_key_exists( 'billing_' . $part, $data ) ) {
+				$data[ 'billing_' . $part ] = $value;
+			}
+		}
+
+		return $data;
 	}
 
 	/**
@@ -1197,13 +1242,16 @@ class Helper {
 		$optimization_data = ! empty( $funnel_data['data']['optimization'] ) ? $funnel_data['data']['optimization'] : '';
 
 		if ( Checkout::apply_coupon_validation( $optimization_data ) ) {
+			// Keep the notices already queued (Smart Alerts among them); drop only the messages of the coupons applied below.
+			$queued_notices = wc_get_notices();
+
 			WC()->cart->remove_coupons();
 
 			foreach ( $optimization_data['auto_apply_coupons'] as $auto_apply_coupon ) {
 				wc()->cart->add_discount( get_the_title( $auto_apply_coupon['value'] ) );
 			}
 
-			wc_clear_notices();
+			wc_set_notices( $queued_notices );
 		}
 	}
 

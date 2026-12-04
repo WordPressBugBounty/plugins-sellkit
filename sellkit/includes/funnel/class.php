@@ -103,9 +103,20 @@ class Sellkit_Funnel {
 			return false;
 		}
 
-		$front_page_id = get_option( 'page_on_front', 0 );
+		// The homepage shows a page only when Settings > Reading is set to "A static page".
+		// With "Your latest posts", page_on_front can still hold an old ID and must be ignored.
+		if ( 'page' !== get_option( 'show_on_front' ) ) {
+			return false;
+		}
+
+		$front_page_id = absint( get_option( 'page_on_front', 0 ) );
 
 		if ( empty( $front_page_id ) ) {
+			return false;
+		}
+
+		// No request URL (WP-CLI, cron): nothing to match against the homepage.
+		if ( empty( $_SERVER['HTTP_HOST'] ) || empty( $_SERVER['REQUEST_URI'] ) ) {
 			return false;
 		}
 
@@ -125,11 +136,10 @@ class Sellkit_Funnel {
 			return false;
 		}
 
-		$post_id = url_to_postid( $url );
-
-		if ( empty( $post_id ) ) {
-			return false;
-		}
+		// The request is the home URL and the homepage is a static page, so the requested post is
+		// the front page. Don't call url_to_postid() here: this runs while plugins load, before
+		// WordPress creates $wp_rewrite, and the lookup then ends in a fatal error.
+		$post_id = $front_page_id;
 
 		$post_type = get_post_type( $post_id );
 		$status    = Funnel_Homepage::check_funnel_step_status( $post_id, $post_type );

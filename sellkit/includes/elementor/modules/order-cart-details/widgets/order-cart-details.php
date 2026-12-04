@@ -383,6 +383,7 @@ class Sellkit_Elementor_Order_Cart_Details_Widget extends Sellkit_Elementor_Base
 		$order_items       = $order_data['items'];
 		$order_items_total = $order_data['prices'];
 
-		require_once sellkit()->plugin_dir() . '/includes/elementor/modules/order-cart-details/templates/order-details.php';
+		// Not require_once: Jupiter X Layout Builder renders a thank-you template more than once per request.
+		require sellkit()->plugin_dir() . '/includes/elementor/modules/order-cart-details/templates/order-details.php';
 	}
 }

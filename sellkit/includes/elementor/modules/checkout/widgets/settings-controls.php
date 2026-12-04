@@ -932,6 +932,21 @@ class Settings_Controls extends \Sellkit_Elementor_Checkout_Widget {
 			]
 		);
 
+		$this->add_control(
+			'billing_method_default',
+			[
+				'label'       => esc_html__( 'Default Billing Address', 'sellkit' ),
+				'type'        => 'select',
+				'default'     => 'diff',
+				'options'     => [
+					'diff' => esc_html__( 'Use a different billing address', 'sellkit' ),
+					'same' => esc_html__( 'Same as shipping address', 'sellkit' ),
+				],
+				'description' => esc_html__( 'The option selected when the checkout loads. It applies when the order needs shipping.', 'sellkit' ),
+				'separator'   => 'before',
+			]
+		);
+
 		$this->end_controls_section();
 	}
 

@@ -4,7 +4,7 @@ Donate link: https://getsellkit.com/
 Tags: checkout optimizer, optimized checkout, sales funnel, smart coupon, checkout alert
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 2.8.1
+Stable tag: 2.9.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -275,6 +275,12 @@ Main functionalities are only compatible with Elementor and Gutenberg at the mom
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 
 == Changelog ==
+
+= 2.9.0 - 2026-12-03 =
+ * Added `Default Billing Address` option to Checkout widget.
+ * Improved SellKit Checkout widget to Display SellKit Smart Alerts.
+ * Fixed the empty Order Cart Details widget on a Jupiter X Layout Builder thank-you template.
+
 = 2.8.1 - 2026-10-29 =
 * Security: Fixed an arbitrary file read in the opt-in file download handler.
 * Security: Hardened capability, nonce and input validation checks across AJAX handlers.

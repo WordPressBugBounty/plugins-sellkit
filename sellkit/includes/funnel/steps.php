@@ -197,7 +197,7 @@ class Sellkit_Steps {
 
 		if ( isset( $funnel->funnel_id ) ) {
 			$nodes     = get_post_meta( $funnel->funnel_id, 'nodes', true );
-			$first_key = array_key_first( $nodes );
+			$first_key = is_array( $nodes ) ? array_key_first( $nodes ) : 0;
 		}
 
 		if ( isset( $funnel->current_step_data['number'] ) && $first_key === $funnel->current_step_data['number'] ) {

@@ -109,6 +109,9 @@ class Local_Hooks {
 		// Customize billing fields based on user desire.
 		add_action( 'sellkit_checkout_billing_fields', [ $this, 'sellkit_checkout_billing_field' ], 10, 2 );
 
+		// Billing address option selected when the checkout loads.
+		add_filter( 'sellkit_checkout_default_billing_method', [ $this, 'default_billing_method' ] );
+
 		// Rename Shipping text to Shipping Method.
 		add_filter( 'woocommerce_shipping_package_name', [ $this, 'rename_shipping_text' ] );
 
@@ -489,6 +492,21 @@ class Local_Hooks {
 	 */
 	public function rename_shipping_text( $name ) {
 		return '<h4 id="shipping_header_title" class="shipping-method-header heading">' . __( 'Shipping Methods', 'sellkit' ) . '</h4>';
+	}
+
+	/**
+	 * Billing address option selected when the checkout loads.
+	 *
+	 * @since 2.9.0
+	 * @param string $method Default method: "diff" or "same".
+	 * @return string
+	 */
+	public function default_billing_method( $method ) {
+		if ( ! empty( $this->settings['billing_method_default'] ) && in_array( $this->settings['billing_method_default'], [ 'same', 'diff' ], true ) ) {
+			return $this->settings['billing_method_default'];
+		}
+
+		return $method;
 	}
 
 	/**

@@ -127,10 +127,12 @@ class Checkout_Billing_Details {
 
 			<?php if ( ! empty( WC()->cart ) && WC()->cart->needs_shipping() && 'billing_only' !== $shipping_destination ) : // Display this section just if we need to ship products. ?>
 
+			<?php $billing_method = isset( $attributes['billingMethodDefault'] ) && 'same' === $attributes['billingMethodDefault'] ? 'same' : 'diff'; ?>
+
 			<div class="billing-method" >
 				<div>
 					<label class="wrp method-a">
-						<input type="radio" value="same" name="billing-method" class="sellkit-billing-method-a" >
+						<input type="radio" value="same" name="billing-method" class="sellkit-billing-method-a" <?php checked( 'same', $billing_method ); ?> >
 						<span class="checkmark"></span>
 						<span class="labels"><?php echo esc_html__( 'Same as shipping address', 'sellkit' ); ?></span>
 					</label>
@@ -138,7 +140,7 @@ class Checkout_Billing_Details {
 				<hr>
 				<div>
 					<label class="wrp method-b">
-						<input type="radio" value="diff" name="billing-method" class="sellkit-billing-method-b" <?php checked( true ); ?> >
+						<input type="radio" value="diff" name="billing-method" class="sellkit-billing-method-b" <?php checked( 'diff', $billing_method ); ?> >
 						<span class="checkmark"></span>
 						<span class="labels"><?php echo esc_html__( 'Use a different billing address', 'sellkit' ); ?></span>
 					</label>
