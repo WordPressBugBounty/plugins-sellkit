@@ -1216,24 +1216,18 @@ class Helper {
 		$this->apply_discounted_prices( wc()->cart, $checkout_id );
 		$this->apply_discounted_prices( wc()->cart, $checkout_id, 'bumps' );
 
-		// Apply upsell discount.
-		$sellkit_upsell_ids = null;
-		if ( isset( $_POST['woocommerce-process-checkout-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce-process-checkout-nonce'] ) ), 'woocommerce-process_checkout' ) ) {
-			$sellkit_upsell_ids = isset( $_POST['sellkit_upsell_ids'] ) ? sanitize_textarea_field( wp_unslash( $_POST['sellkit_upsell_ids'] ) ) : null;
-		}
+		// Apply upsell/downsell discount.
+		// Accepted offers come from the visitor's session, not from the posted sellkit_upsell_ids field, so the discount doesn't
+		// depend on that field (not filled when a decision step follows the offer, or by an outdated script) and also shows in the order review.
+		$accepted = self::get_accepted_upsells();
 
-		if ( ! empty( $sellkit_upsell_ids ) ) {
-			$upsell_ids = array_map( 'absint', explode( ',', $sellkit_upsell_ids ) );
-			$list       = array_map( 'absint', self::upsell_downsell_ids_of_funnel( $checkout_id ) );
-			$accepted   = self::get_accepted_upsells();
+		if ( ! empty( $accepted ) ) {
+			$list = array_map( 'absint', self::upsell_downsell_ids_of_funnel( $checkout_id ) );
 
-			if ( ! empty( $list ) ) {
-				foreach ( $upsell_ids as $id ) {
-
-					// Only apply offers of this funnel that the visitor actually accepted in this session.
-					if ( in_array( $id, $list, true ) && in_array( $id, $accepted, true ) ) {
-						self::applay_upsell_downsell_discount( $id );
-					}
+			foreach ( $accepted as $id ) {
+				// Only apply offers of this funnel.
+				if ( in_array( $id, $list, true ) ) {
+					self::applay_upsell_downsell_discount( $id );
 				}
 			}
 		}

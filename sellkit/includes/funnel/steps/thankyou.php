@@ -184,7 +184,10 @@ class Thankyou extends Base_Step {
 	 * @return string The next step link URL, including the translated permalink and order key.
 	 */
 	private function wpml_compatibility_get_next_step_link( $thankyou_id, $order_key, $lang ) {
-		$permalink      = apply_filters( 'wpml_permalink', get_permalink( $thankyou_id ), $lang ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML API.
+		// Full resolution (third argument) makes WPML return the translated step's own URL.
+		// Without it WPML only adds the language prefix to the URL get_permalink() gives
+		// in the current request, e.g. /es/sellkit_step/<English slug>/, which is a 404.
+		$permalink      = apply_filters( 'wpml_permalink', get_permalink( $thankyou_id ), $lang, true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML API.
 		$next_step_link = add_query_arg( [ 'order-key' => $order_key ], $permalink );
 
 		return $next_step_link;

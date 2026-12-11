@@ -633,6 +633,66 @@ body.theme-bridge .elementor-widget-sellkit-checkout span.woocommerce-input-wrap
   order: 5;
   margin-top: 36px;
 }
+.sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-columns,
+.sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-main-column,
+.sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-side-column {
+  display: contents;
+}
+.sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-billing-payment {
+  -webkit-box-ordinal-group: 5;
+  -ms-flex-order: 4;
+  order: 4;
+}
+@media (min-width: 1025px) {
+  .sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-columns {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    -webkit-column-gap: 40px;
+    -moz-column-gap: 40px;
+    column-gap: 40px;
+    row-gap: inherit;
+    width: 100%;
+  }
+  .sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-main-column {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 1 60%;
+    flex: 0 1 60%;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    row-gap: inherit;
+    min-width: 0;
+  }
+  .sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-billing-payment {
+    margin-top: 24px;
+  }
+  .sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-side-column {
+    display: block;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 1 40%;
+    flex: 0 1 40%;
+    min-width: 0;
+  }
+  .sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-one-page-side-column .sellkit-custom-coupon-form .jx-form-row-first {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
 .sellkit-checkout-widget-one-page-build #sellkit-checkout-widget-id form .sellkit-custom-coupon-form {
   display: -webkit-box;
   display: -ms-flexbox;

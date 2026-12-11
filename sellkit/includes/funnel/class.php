@@ -445,7 +445,13 @@ class Sellkit_Funnel {
 		$screen    = get_current_screen();
 		$is_upsell = $order->get_meta( 'sellkit_main_order_id' );
 
-		if ( ! $screen || 'edit' !== $screen->base || 'shop_order' !== $screen->post_type ) {
+		// Orders list: the legacy posts screen, or the WooCommerce orders page when HPOS is on.
+		$is_orders_list = $screen && (
+			( 'edit' === $screen->base && 'shop_order' === $screen->post_type ) ||
+			'woocommerce_page_wc-orders' === $screen->id
+		);
+
+		if ( ! $is_orders_list ) {
 			return $formatted_total;
 		}
 

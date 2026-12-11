@@ -1,14 +1,14 @@
 # Copyright (c) 2026 SellKit.
 msgid ""
 msgstr ""
-"Project-Id-Version: SellKit - Funnel builder and checkout optimizer for WooCommerce to sell more, faster 2.9.0\n"
+"Project-Id-Version: SellKit - Funnel builder and checkout optimizer for WooCommerce to sell more, faster 2.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sellkit\n"
 "Last-Translator: Artbees Team <info@artbees.net>\n"
 "Language-Team: Artbees Team <info@artbees.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T05:40:04+00:00\n"
+"POT-Creation-Date: 2026-12-11T07:25:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sellkit\n"
@@ -524,9 +524,9 @@ msgid "Select a state…"
 msgstr ""
 
 #: includes/block-editor/blocks/checkout/helper.php:325
-#: includes/block-editor/blocks/checkout/helper.php:1724
+#: includes/block-editor/blocks/checkout/helper.php:1718
 #: includes/elementor/modules/checkout/classes/global-hooks.php:390
-#: includes/elementor/modules/checkout/classes/helper.php:272
+#: includes/elementor/modules/checkout/classes/helper.php:297
 #: includes/elementor/modules/checkout/classes/multi-step.php:283
 #: includes/elementor/modules/checkout/classes/multi-step.php:317
 #: assets/dist/blocks/checkout/inner-blocks.js:14
@@ -547,99 +547,99 @@ msgid "The email or password you entered is incorrect."
 msgstr ""
 
 #: includes/block-editor/blocks/checkout/helper.php:851
-#: includes/elementor/modules/checkout/classes/global-hooks.php:1001
+#: includes/elementor/modules/checkout/classes/global-hooks.php:999
 msgid "Oh do not be tricky."
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:1575
-#: includes/block-editor/blocks/checkout/helper.php:1680
-#: includes/elementor/modules/checkout/classes/global-hooks.php:1648
-#: includes/elementor/modules/checkout/classes/global-hooks.php:1753
+#: includes/block-editor/blocks/checkout/helper.php:1569
+#: includes/block-editor/blocks/checkout/helper.php:1674
+#: includes/elementor/modules/checkout/classes/global-hooks.php:1640
+#: includes/elementor/modules/checkout/classes/global-hooks.php:1745
 msgid "Empty Upsell ID."
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:1587
-#: includes/elementor/modules/checkout/classes/global-hooks.php:1660
+#: includes/block-editor/blocks/checkout/helper.php:1581
+#: includes/elementor/modules/checkout/classes/global-hooks.php:1652
 msgid "Invalid offer."
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:1593
-#: includes/elementor/modules/checkout/classes/global-hooks.php:1666
+#: includes/block-editor/blocks/checkout/helper.php:1587
+#: includes/elementor/modules/checkout/classes/global-hooks.php:1658
 msgid "Empty Step Data."
 msgstr ""
 
 #. translators: %s field_name.
-#: includes/block-editor/blocks/checkout/helper.php:1737
-#: includes/block-editor/blocks/checkout/helper.php:1756
-#: includes/block-editor/blocks/checkout/helper.php:1768
-#: includes/elementor/modules/checkout/classes/helper.php:282
-#: includes/elementor/modules/checkout/classes/helper.php:317
-#: includes/elementor/modules/checkout/classes/helper.php:333
+#: includes/block-editor/blocks/checkout/helper.php:1731
+#: includes/block-editor/blocks/checkout/helper.php:1750
+#: includes/block-editor/blocks/checkout/helper.php:1762
+#: includes/elementor/modules/checkout/classes/helper.php:307
+#: includes/elementor/modules/checkout/classes/helper.php:342
+#: includes/elementor/modules/checkout/classes/helper.php:358
 #, php-format
 msgid "%s is a required field."
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:1743
-#: includes/elementor/modules/checkout/classes/helper.php:307
+#: includes/block-editor/blocks/checkout/helper.php:1737
+#: includes/elementor/modules/checkout/classes/helper.php:332
 msgid "Billing"
 msgstr ""
 
 #. translators: %s field_name.
+#: includes/block-editor/blocks/checkout/helper.php:1762
 #: includes/block-editor/blocks/checkout/helper.php:1768
-#: includes/block-editor/blocks/checkout/helper.php:1774
 #: includes/block-editor/blocks/checkout/inner-blocks/contact-information/class.php:53
 #: includes/block-editor/blocks/checkout/inner-blocks/contact-information/class.php:87
 #: includes/block-editor/blocks/checkout/templates/form-login.php:38
 #: includes/block-editor/blocks/checkout/templates/form-login.php:67
-#: includes/elementor/modules/checkout/classes/helper.php:333
-#: includes/elementor/modules/checkout/classes/helper.php:339
+#: includes/elementor/modules/checkout/classes/helper.php:358
+#: includes/elementor/modules/checkout/classes/helper.php:364
 #: includes/elementor/modules/checkout/templates/form-login.php:38
 #: includes/elementor/modules/checkout/templates/form-login.php:67
 msgid "Email address"
 msgstr ""
 
 #. translators: %s field_name.
-#: includes/block-editor/blocks/checkout/helper.php:1774
-#: includes/elementor/modules/checkout/classes/helper.php:339
+#: includes/block-editor/blocks/checkout/helper.php:1768
+#: includes/elementor/modules/checkout/classes/helper.php:364
 #, php-format
 msgid "%s is not a valid email."
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:1798
-#: includes/elementor/modules/checkout/classes/local-hooks.php:1307
+#: includes/block-editor/blocks/checkout/helper.php:1792
+#: includes/elementor/modules/checkout/classes/local-hooks.php:1312
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/payment/payment.js:98
 msgid "Add a note to your order"
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:2320
-#: includes/elementor/modules/checkout/classes/local-hooks.php:870
+#: includes/block-editor/blocks/checkout/helper.php:2314
+#: includes/elementor/modules/checkout/classes/local-hooks.php:875
 msgid "Your Products"
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:2324
+#: includes/block-editor/blocks/checkout/helper.php:2318
 #: includes/block-editor/blocks/checkout/inner-blocks/review-order/class.php:82
 #: includes/block-editor/blocks/checkout/templates/review-order.php:52
-#: includes/elementor/modules/checkout/classes/local-hooks.php:874
+#: includes/elementor/modules/checkout/classes/local-hooks.php:879
 #: includes/elementor/modules/checkout/templates/review-order.php:26
 #: includes/elementor/modules/checkout/widgets/style-controls.php:1127
 #: assets/dist/admin/sellkit.js:280
 msgid "Product"
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:2325
-#: includes/elementor/modules/checkout/classes/local-hooks.php:875
+#: includes/block-editor/blocks/checkout/helper.php:2319
+#: includes/elementor/modules/checkout/classes/local-hooks.php:880
 #: assets/dist/admin/sellkit.js:280
 msgid "Quantity"
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:2326
-#: includes/elementor/modules/checkout/classes/local-hooks.php:876
+#: includes/block-editor/blocks/checkout/helper.php:2320
+#: includes/elementor/modules/checkout/classes/local-hooks.php:881
 #: assets/dist/admin/sellkit.js:280
 msgid "Price"
 msgstr ""
 
-#: includes/block-editor/blocks/checkout/helper.php:2492
+#: includes/block-editor/blocks/checkout/helper.php:2486
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:273
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:268
@@ -648,7 +648,7 @@ msgid "(optional)"
 msgstr ""
 
 #. Translators: %d is the shipping package number.
-#: includes/block-editor/blocks/checkout/helper.php:2585
+#: includes/block-editor/blocks/checkout/helper.php:2579
 #: includes/block-editor/blocks/checkout/inner-blocks/cart-shipping/class.php:77
 #, php-format
 msgctxt "shipping packages"
@@ -656,7 +656,7 @@ msgid "Shipping %d"
 msgstr ""
 
 #. Translators: %d is the shipping package number.
-#: includes/block-editor/blocks/checkout/helper.php:2586
+#: includes/block-editor/blocks/checkout/helper.php:2580
 #: includes/block-editor/blocks/checkout/inner-blocks/cart-shipping/class.php:77
 msgctxt "shipping packages"
 msgid "Shipping"
@@ -664,7 +664,7 @@ msgstr ""
 
 #: includes/block-editor/blocks/checkout/index.php:156
 #: includes/elementor/modules/checkout/classes/local-hooks.php:550
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:167
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:184
 #: assets/dist/blocks/checkout.js:14
 #: includes/block-editor/blocks/checkout/edit.js:63
 msgid "Express Checkout"
@@ -693,7 +693,7 @@ msgstr ""
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/class.php:137
 #: includes/block-editor/blocks/checkout/templates/form-billing.php:45
 #: includes/elementor/modules/checkout/templates/form-billing.php:50
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:943
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:960
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:361
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:393
@@ -703,7 +703,7 @@ msgstr ""
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/class.php:145
 #: includes/block-editor/blocks/checkout/templates/form-billing.php:53
 #: includes/elementor/modules/checkout/templates/form-billing.php:58
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:942
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:959
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:360
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:401
@@ -888,7 +888,7 @@ msgstr ""
 
 #: includes/block-editor/blocks/checkout/templates/form-billing.php:32
 #: includes/elementor/modules/checkout/templates/form-billing.php:39
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:993
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:1010
 msgid "Select the address that matches your card or payment method."
 msgstr ""
 
@@ -933,7 +933,7 @@ msgstr ""
 #: includes/block-editor/blocks/checkout/templates/payment.php:32
 #: includes/elementor/modules/checkout/templates/payment.php:34
 #: includes/elementor/modules/checkout/templates/payment.php:42
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:984
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:1001
 msgid "All transactions are secure and encrypted."
 msgstr ""
 
@@ -1034,11 +1034,11 @@ msgid "No Label"
 msgstr ""
 
 #: includes/block-editor/blocks/optin/crm/webhook.php:88
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:297
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:503
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:517
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:813
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:827
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:314
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:520
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:534
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:830
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:844
 #: includes/elementor/modules/checkout/widgets/style-controls.php:1138
 #: includes/elementor/modules/optin/actions/webhook.php:85
 #: includes/elementor/modules/product-images/widgets/product-images.php:336
@@ -1046,11 +1046,11 @@ msgid "No"
 msgstr ""
 
 #: includes/block-editor/blocks/optin/crm/webhook.php:88
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:296
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:502
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:516
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:812
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:826
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:313
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:519
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:533
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:829
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:843
 #: includes/elementor/modules/checkout/widgets/style-controls.php:1137
 #: includes/elementor/modules/optin/actions/webhook.php:85
 #: includes/elementor/modules/product-images/widgets/product-images.php:335
@@ -1372,16 +1372,16 @@ msgid "Time"
 msgstr ""
 
 #: includes/block-editor/class.php:658
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:348
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:658
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:365
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:675
 #: includes/elementor/modules/optin/controls/tab-style.php:464
 #: includes/elementor/modules/optin/module.php:71
 msgid "Checkbox"
 msgstr ""
 
 #: includes/block-editor/class.php:659
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:349
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:659
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:366
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:676
 #: includes/elementor/modules/optin/controls/tab-style.php:679
 #: includes/elementor/modules/optin/module.php:72
 msgid "Radio"
@@ -1394,8 +1394,8 @@ msgid "Select"
 msgstr ""
 
 #: includes/block-editor/class.php:661
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:580
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:890
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:597
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:907
 #: includes/elementor/modules/optin/module.php:74
 msgid "Address"
 msgstr ""
@@ -1435,8 +1435,8 @@ msgstr ""
 #: includes/block-editor/helper.php:129
 #: includes/block-editor/helper.php:163
 #: includes/block-editor/helper.php:246
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:566
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:876
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:583
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:893
 #: includes/elementor/modules/optin/actions/activecampaign.php:171
 #: includes/elementor/modules/optin/actions/convertkit.php:147
 #: includes/elementor/modules/optin/actions/drip.php:150
@@ -1447,8 +1447,8 @@ msgstr ""
 
 #: includes/block-editor/helper.php:130
 #: includes/block-editor/helper.php:247
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:573
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:883
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:590
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:900
 #: includes/elementor/modules/optin/actions/activecampaign.php:172
 #: includes/elementor/modules/optin/actions/drip.php:151
 #: includes/elementor/modules/optin/actions/growmatik.php:172
@@ -1497,8 +1497,8 @@ msgid "Address 2"
 msgstr ""
 
 #: includes/block-editor/helper.php:250
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:615
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:925
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:632
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:942
 #: includes/elementor/modules/optin/actions/drip.php:154
 #: includes/elementor/modules/optin/actions/growmatik.php:179
 msgid "City"
@@ -1506,8 +1506,8 @@ msgstr ""
 
 #: includes/block-editor/helper.php:251
 #: includes/elementor/modules/checkout/fields/select.php:228
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:601
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:911
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:618
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:928
 #: includes/elementor/modules/optin/actions/drip.php:155
 #: assets/dist/blocks/checkout-external.js:1
 #: assets/dist/js/elementor-init.js:819
@@ -1516,8 +1516,8 @@ msgid "State"
 msgstr ""
 
 #: includes/block-editor/helper.php:252
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:594
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:904
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:611
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:921
 #: includes/elementor/modules/optin/actions/drip.php:156
 #: includes/elementor/modules/optin/actions/growmatik.php:177
 #: assets/dist/admin/sellkit.js:280
@@ -1712,7 +1712,7 @@ msgid "Cart Categories"
 msgstr ""
 
 #: includes/contact-segmentation/conditions/cart-item.php:33
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:95
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:112
 #: includes/elementor/modules/order-cart-details/widgets/order-cart-details.php:145
 #: includes/elementor/modules/order-cart-details/widgets/order-cart-details.php:348
 msgid "Cart Items"
@@ -2120,7 +2120,7 @@ msgstr ""
 msgid "Order Status"
 msgstr ""
 
-#: includes/dynamic-keywords/keywords/order-total.php:20
+#: includes/dynamic-keywords/keywords/order-total.php:28
 msgid "Order Total"
 msgstr ""
 
@@ -2487,142 +2487,142 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/global-hooks.php:919
+#: includes/elementor/modules/checkout/classes/global-hooks.php:917
 msgid "Not valid inputs"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/global-hooks.php:925
+#: includes/elementor/modules/checkout/classes/global-hooks.php:923
 msgid "Server error."
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:49
+#: includes/elementor/modules/checkout/classes/helper.php:70
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:50
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:188
 msgid "Billing First Name"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:50
+#: includes/elementor/modules/checkout/classes/helper.php:71
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:51
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:189
 msgid "Billing Last Name"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:51
+#: includes/elementor/modules/checkout/classes/helper.php:72
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:52
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:190
 msgid "Billing Company"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:52
+#: includes/elementor/modules/checkout/classes/helper.php:73
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:53
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:191
 msgid "Billing Address 1"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:53
+#: includes/elementor/modules/checkout/classes/helper.php:74
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:54
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:192
 msgid "Billing Address 2"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:54
+#: includes/elementor/modules/checkout/classes/helper.php:75
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:55
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:193
 msgid "Billing City"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:55
+#: includes/elementor/modules/checkout/classes/helper.php:76
 msgid "Billing Postal Code"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:56
+#: includes/elementor/modules/checkout/classes/helper.php:77
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:57
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:195
 msgid "Billing Country"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:57
-#: includes/elementor/modules/checkout/classes/helper.php:58
+#: includes/elementor/modules/checkout/classes/helper.php:78
+#: includes/elementor/modules/checkout/classes/helper.php:79
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:58
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:196
 msgid "Billing State"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:59
+#: includes/elementor/modules/checkout/classes/helper.php:80
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:59
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:197
 msgid "Billing Phone"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:71
+#: includes/elementor/modules/checkout/classes/helper.php:92
 msgid "shipping First Name"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:72
+#: includes/elementor/modules/checkout/classes/helper.php:93
 msgid "shipping Last Name"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:73
+#: includes/elementor/modules/checkout/classes/helper.php:94
 msgid "shipping Address 1"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:74
+#: includes/elementor/modules/checkout/classes/helper.php:95
 msgid "shipping Address 2"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:75
+#: includes/elementor/modules/checkout/classes/helper.php:96
 msgid "shipping City"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:76
+#: includes/elementor/modules/checkout/classes/helper.php:97
 msgid "shipping Postal Code"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:77
+#: includes/elementor/modules/checkout/classes/helper.php:98
 msgid "shipping Country"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/helper.php:78
+#: includes/elementor/modules/checkout/classes/helper.php:99
 msgid "shipping State"
 msgstr ""
 
 #. translators: %s field_name.
-#: includes/elementor/modules/checkout/classes/helper.php:390
+#: includes/elementor/modules/checkout/classes/helper.php:415
 #, php-format
 msgid "%s is not a valid phone."
 msgstr ""
 
 #. translators: %s field_name.
-#: includes/elementor/modules/checkout/classes/helper.php:416
+#: includes/elementor/modules/checkout/classes/helper.php:441
 #, php-format
 msgid "%s is not a valid postcode."
 msgstr ""
 
 #: includes/elementor/modules/checkout/classes/local-hooks.php:494
-#: includes/elementor/modules/checkout/classes/local-hooks.php:671
+#: includes/elementor/modules/checkout/classes/local-hooks.php:673
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/cart-shipping/cart-shipping.js:24
 msgid "Shipping Methods"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/local-hooks.php:790
+#: includes/elementor/modules/checkout/classes/local-hooks.php:795
 msgid "Have a coupon? Click here to enter your code"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/local-hooks.php:797
+#: includes/elementor/modules/checkout/classes/local-hooks.php:802
 msgid "Enter Promo code"
 msgstr ""
 
-#: includes/elementor/modules/checkout/classes/local-hooks.php:802
+#: includes/elementor/modules/checkout/classes/local-hooks.php:807
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/review-order/review-order.js:24
 msgid "Apply"
@@ -2767,17 +2767,33 @@ msgstr ""
 msgid "Multi Steps"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:97
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:109
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:124
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:139
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:151
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:170
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:184
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:528
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:543
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:838
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:853
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:95
+msgid "Columns"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:99
+msgid "One"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:100
+msgid "Two"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:102
+msgid "Two columns show the order summary beside the form on desktop. Tablet and mobile stay in one column."
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:114
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:126
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:141
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:156
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:168
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:187
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:201
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:545
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:560
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:855
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:870
 #: includes/elementor/modules/optin/controls/tab-content.php:146
 #: includes/elementor/modules/optin/controls/tab-content.php:157
 #: includes/elementor/modules/order-cart-details/widgets/order-cart-details.php:330
@@ -2786,17 +2802,17 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:98
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:110
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:125
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:140
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:152
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:171
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:185
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:529
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:544
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:839
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:854
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:115
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:127
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:142
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:157
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:169
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:188
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:202
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:546
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:561
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:856
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:871
 #: includes/elementor/modules/optin/controls/tab-content.php:147
 #: includes/elementor/modules/optin/controls/tab-content.php:158
 #: includes/elementor/modules/order-cart-details/widgets/order-cart-details.php:331
@@ -2805,132 +2821,132 @@ msgstr ""
 msgid "Hide"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:107
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:124
 msgid "Enable Cart Editing"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:122
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:139
 msgid "Steps"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:137
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:154
 #: includes/elementor/modules/order-details/module.php:38
 msgid "Shipping Method"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:149
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:166
 msgid "Preview Box"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:181
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:198
 msgid "Checkout Sticky Cart"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:197
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:214
 msgid "Offset"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:210
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:227
 msgid "Place Order Button Text"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:213
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:230
 msgid "Complete Order"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:237
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:254
 #: assets/dist/admin/sellkit.js:280
 msgid "Upgrade Now"
 msgstr ""
 
 #. translators: 1: bold tag 2: bold tag
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:255
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:272
 #, php-format
 msgid "You are using a free version of Sellkit. Upgrade to %1$s Sellkit Pro %2$s to use this feature."
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:264
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:281
 msgid "Address Autocomplete"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:273
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:290
 msgid "Upgrade to Sellkit Pro"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:287
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:304
 msgid "Coupon"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:294
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:311
 msgid "Enable Coupon Field"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:306
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:323
 msgid "Coupon Field Behavior"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:310
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:327
 msgid "ُNormal"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:311
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:328
 msgid "Collapsible"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:323
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:556
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:340
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:573
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:346
 msgid "Shipping Fields"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:332
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:642
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:349
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:659
 msgid "Field role"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:341
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:651
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:358
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:668
 msgid "Custom Field Type"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:344
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:654
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:361
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:671
 msgid "Text Field"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:345
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:655
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:362
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:672
 msgid "Textarea Field"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:346
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:656
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:363
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:673
 msgid "Select Field"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:347
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:657
-msgid "Multiselect Field"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:350
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:660
-msgid "Tel Field"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:351
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:661
-msgid "Email Field"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:352
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:662
-msgid "Hidden Field"
 msgstr ""
 
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:364
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:674
+msgid "Multiselect Field"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:367
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:677
+msgid "Tel Field"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:368
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:678
+msgid "Email Field"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:369
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:679
+msgid "Hidden Field"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:381
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:691
 #: includes/elementor/modules/optin/fields/checkbox.php:68
 #: includes/elementor/modules/optin/fields/radio.php:68
 #: includes/elementor/modules/optin/fields/select.php:84
@@ -2941,49 +2957,49 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:367
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:677
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:384
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:694
 msgid "e.g. option1:label1"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:368
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:678
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:385
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:695
 msgid "Each line one option and separate value and label with (:)"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:378
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:688
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:395
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:705
 msgid "Display Mode"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:382
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:692
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:399
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:709
 msgid "Inline"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:386
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:696
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:403
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:713
 #: includes/elementor/modules/optin/actions/activecampaign.php:59
 #: assets/dist/blocks/optin.js:14
 #: includes/block-editor/blocks/optin/settings/crm/activeCampaign.js:77
 msgid "List"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:401
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:711
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:418
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:728
 msgid "Custom Field ID"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:413
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:425
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:723
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:735
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:430
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:442
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:740
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:752
 #: includes/elementor/modules/optin/fields/field-base.php:341
 msgid "Default Value"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:441
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:751
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:458
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:768
 #: includes/elementor/modules/checkout/widgets/style-controls.php:538
 #: includes/elementor/modules/optin/controls/tab-style.php:856
 #: includes/elementor/modules/order-cart-details/widgets/order-cart-details.php:162
@@ -2995,199 +3011,199 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:444
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:754
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:461
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:771
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:201
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:196
 msgid "10%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:445
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:755
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:462
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:772
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:202
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:197
 msgid "20%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:446
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:756
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:463
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:773
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:203
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:198
 msgid "30%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:447
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:757
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:464
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:774
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:204
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:199
 msgid "33%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:448
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:758
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:465
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:775
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:205
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:200
 msgid "34%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:449
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:759
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:466
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:776
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:206
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:201
 msgid "40%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:450
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:760
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:467
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:777
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:207
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:202
 msgid "50%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:451
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:761
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:468
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:778
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:208
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:203
 msgid "60%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:452
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:762
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:469
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:779
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:209
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:204
 msgid "70%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:453
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:763
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:470
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:780
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:210
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:205
 msgid "80%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:454
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:764
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:471
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:781
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:211
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:206
 msgid "90%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:455
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:765
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:472
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:782
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:212
 #: includes/block-editor/blocks/checkout/inner-blocks/form-shipping/form-shipping.js:207
 msgid "100%"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:464
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:774
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:481
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:791
 msgid "Field Label"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:466
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:776
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:483
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:793
 msgid "Default label"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:473
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:783
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:490
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:800
 msgid "Field Class"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:475
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:785
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:492
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:802
 msgid "Divide each class with space character"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:482
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:792
-msgid "Validation"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:485
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:795
-msgid "Select one..."
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:486
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:796
-msgid "Phone validation"
-msgstr ""
-
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:487
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:797
-msgid "Postcode Validation"
 msgstr ""
 
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:499
 #: includes/elementor/modules/checkout/widgets/settings-controls.php:809
+msgid "Validation"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:502
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:812
+msgid "Select one..."
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:503
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:813
+msgid "Phone validation"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:504
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:814
+msgid "Postcode Validation"
+msgstr ""
+
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:516
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:826
 msgid "Field Required?"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:512
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:822
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:529
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:839
 msgid "Field Clear"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:526
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:836
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:543
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:853
 msgid "Show in Thank You Page"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:541
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:851
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:558
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:868
 msgid "Show in Order Email"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:587
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:897
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:604
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:914
 msgid "apartment, suit, unit, etc."
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:608
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:918
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:625
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:935
 msgid "Postal code"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:632
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:649
 msgid "Billings Fields"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:824
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:841
 msgid "Yes or No, applies a clear fix to the field"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:866
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:883
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:367
 msgid "Billing Fields"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:938
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:955
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:357
 msgid "Default Billing Address"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:945
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:962
 #: assets/dist/blocks/checkout/inner-blocks.js:14
 #: includes/block-editor/blocks/checkout/inner-blocks/billing-details/billing-details.js:364
 msgid "The option selected when the checkout loads. It applies when the order needs shipping."
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:957
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:974
 #: includes/elementor/modules/optin/controls/tab-content.php:263
 #: assets/dist/blocks/checkout.js:14
 #: assets/dist/blocks/optin.js:14
@@ -3196,11 +3212,11 @@ msgstr ""
 msgid "Custom Messages"
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:965
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:982
 msgid "Your shopping cart is empty."
 msgstr ""
 
-#: includes/elementor/modules/checkout/widgets/settings-controls.php:974
+#: includes/elementor/modules/checkout/widgets/settings-controls.php:991
 msgid "Create a {{website}} account"
 msgstr ""
 
@@ -4183,7 +4199,7 @@ msgstr ""
 msgid "progressing... ( order status )"
 msgstr ""
 
-#: includes/elementor/modules/order-details/items/payment-method.php:107
+#: includes/elementor/modules/order-details/items/payment-method.php:108
 msgid "Cash on delivery...( payment method )"
 msgstr ""
 
@@ -4191,7 +4207,7 @@ msgstr ""
 msgid "USA... ( shipping address )"
 msgstr ""
 
-#: includes/elementor/modules/order-details/items/shipping-method.php:107
+#: includes/elementor/modules/order-details/items/shipping-method.php:109
 msgid "COD... ( shipping Method )"
 msgstr ""
 
@@ -4319,15 +4335,15 @@ msgstr ""
 msgid "HTML Tag"
 msgstr ""
 
-#: includes/funnel/class.php:453
+#: includes/funnel/class.php:459
 msgid "Sellkit Upsell"
 msgstr ""
 
-#: includes/funnel/class.php:472
+#: includes/funnel/class.php:478
 msgid "SellKit Parent Order"
 msgstr ""
 
-#: includes/funnel/class.php:482
+#: includes/funnel/class.php:488
 msgid "SellKit Upsell Order"
 msgstr ""
 

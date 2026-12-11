@@ -181,8 +181,12 @@ class Sellkit_Elementor_Checkout_Widget extends Sellkit_Elementor_Base_Widget {
 			if ( 'billing_only' === $shipping_destination ) {
 				remove_action( 'woocommerce_checkout_shipping', [ WC()->checkout(), 'checkout_form_shipping' ] );
 				add_action( 'woocommerce_checkout_shipping', [ WC()->checkout(), 'checkout_form_billing' ], 10 );
-			} else {
+			} elseif ( ! $this->is_one_page_two_columns( $settings ) ) {
 				add_action( 'woocommerce_checkout_order_review', [ WC()->checkout(), 'checkout_form_billing' ], 10 );
+			}
+
+			if ( $this->is_one_page_two_columns( $settings ) ) {
+				$this->apply_one_page_columns( $shipping_destination );
 			}
 		}
 
@@ -217,6 +221,58 @@ class Sellkit_Elementor_Checkout_Widget extends Sellkit_Elementor_Base_Widget {
 			wp_set_current_user( $current_user );
 		}
 
+	}
+
+	/**
+	 * Whether the one-page layout shows the order summary beside the form.
+	 *
+	 * @param array $settings widget settings.
+	 * @since 2.9.1
+	 * @return bool
+	 */
+	private function is_one_page_two_columns( $settings ) {
+		return 'one-page' === $settings['layout-type'] && ! empty( $settings['one_page_columns'] ) && 'two' === $settings['one_page_columns'];
+	}
+
+	/**
+	 * One-page layout in two columns: the form on the left, the order summary on the right.
+	 *
+	 * Billing and payment normally render inside the order review, so they move
+	 * next to the place-order button, and the two columns get their wrappers.
+	 * Below desktop width the wrappers don't lay out anything, so the checkout
+	 * reads in the same order as the one-column layout.
+	 *
+	 * @param string $shipping_destination WooCommerce shipping destination option.
+	 * @since 2.9.1
+	 * @return void
+	 */
+	private function apply_one_page_columns( $shipping_destination ) {
+		add_action( 'sellkit-checkout-widget-breadcrumb-desktop', function() {
+			echo '<div class="sellkit-one-page-columns"><div class="sellkit-one-page-main-column">';
+		}, 1 );
+
+		add_action( 'sellkit-checkout-step-c-begins', function() {
+			echo '<div class="sellkit-one-page-billing-payment">';
+		}, 5 );
+
+		if ( 'billing_only' !== $shipping_destination ) {
+			add_action( 'sellkit-checkout-step-c-begins', [ WC()->checkout(), 'checkout_form_billing' ], 10 );
+		}
+
+		remove_action( 'woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20 );
+		add_action( 'sellkit-checkout-step-c-begins', 'woocommerce_checkout_payment', 20 );
+
+		add_action( 'sellkit-checkout-step-c-begins', function() {
+			echo '</div>';
+		}, 30 );
+
+		add_action( 'sellkit-checkout-multistep-sidebar-begins', function() {
+			echo '</div><div class="sellkit-one-page-side-column">';
+		}, 1 );
+
+		add_action( 'sellkit-checkout-multistep-sidebar-ends', function() {
+			echo '</div></div>';
+		}, 99 );
 	}
 
 	/**

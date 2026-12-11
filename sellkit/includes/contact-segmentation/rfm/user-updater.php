@@ -65,8 +65,8 @@ class User_Updater extends \WP_Background_Process {
 
 		$args = [
 			'customer_id' => $current_user->ID,
-			'post_status' => 'completed',
-			'post_type' => 'shop_order',
+			'status' => 'completed',
+			'type' => 'shop_order',
 			'limit' => -1,
 			'orderby' => 'id',
 			'order' => 'DESC',

@@ -196,7 +196,7 @@ class Global_Hooks {
 		$response['.woocommerce-checkout-payment']            = $payment;
 		$response['.sellkit-one-page-shipping-methods']       = '';
 
-		if ( ! array_key_exists( 'show_shipping_method', $widget_settings ) ) {
+		if ( Helper::is_switcher_on( $widget_settings, 'show_shipping_method' ) ) {
 			$response['.sellkit-one-page-shipping-methods'] = $shipping_method;
 		}
 
@@ -687,8 +687,7 @@ class Global_Hooks {
 	 * @since 1.1.0
 	 */
 	public function attach_user_shipping_fields_to_order_email( $address, $raw_address, $order ) {
-		$order_id      = $order->get_id();
-		$custom_fields = get_post_meta( $order_id, 'sellkit_checkout_widget_custom_field_of_order', true );
+		$custom_fields = $order->get_meta( 'sellkit_checkout_widget_custom_field_of_order', true );
 
 		if ( empty( $custom_fields ) || ! is_array( $custom_fields ) ) {
 			return $address;
@@ -700,7 +699,7 @@ class Global_Hooks {
 			}
 
 			$key   = $field['key_name'];
-			$value = get_post_meta( $order_id, $key, true );
+			$value = $order->get_meta( $key, true );
 
 			if ( strpos( $key, 'shipping' ) !== false ) {
 				$address .= '<br>' . $value;
@@ -720,8 +719,7 @@ class Global_Hooks {
 	 * @since 1.1.0
 	 */
 	public function attach_user_billing_fields_to_order_email( $address, $raw_address, $order ) {
-		$order_id      = $order->get_id();
-		$custom_fields = get_post_meta( $order_id, 'sellkit_checkout_widget_custom_field_of_order', true );
+		$custom_fields = $order->get_meta( 'sellkit_checkout_widget_custom_field_of_order', true );
 
 		if ( empty( $custom_fields ) || ! is_array( $custom_fields ) ) {
 			return $address;
@@ -733,7 +731,7 @@ class Global_Hooks {
 			}
 
 			$key   = $field['key_name'];
-			$value = get_post_meta( $order_id, $key, true );
+			$value = $order->get_meta( $key, true );
 
 			if ( strpos( $key, 'billing' ) !== false ) {
 				$address .= '<br>' . $value;
@@ -753,7 +751,7 @@ class Global_Hooks {
 	 * @since 1.1.0
 	 */
 	public function coupon_form( $settings ) {
-		if ( array_key_exists( 'show_coupon_field', $settings ) ) {
+		if ( ! Helper::is_switcher_on( $settings, 'show_coupon_field' ) ) {
 			return;
 		}
 
@@ -1283,24 +1281,18 @@ class Global_Hooks {
 		self::apply_discounted_prices( wc()->cart, $checkout_id );
 		self::apply_discounted_prices( wc()->cart, $checkout_id, 'bumps' );
 
-		// Apply upsell discount.
-		$sellkit_upsell_ids = null;
-		if ( isset( $_POST['woocommerce-process-checkout-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['woocommerce-process-checkout-nonce'] ) ), 'woocommerce-process_checkout' ) ) {
-			$sellkit_upsell_ids = isset( $_POST['sellkit_upsell_ids'] ) ? sanitize_textarea_field( wp_unslash( $_POST['sellkit_upsell_ids'] ) ) : null;
-		}
+		// Apply upsell/downsell discount.
+		// Accepted offers come from the visitor's session, not from the posted sellkit_upsell_ids field, so the discount doesn't
+		// depend on that field (not filled when a decision step follows the offer, or by an outdated script) and also shows in the order review.
+		$accepted = self::get_accepted_upsells();
 
-		if ( ! empty( $sellkit_upsell_ids ) ) {
-			$upsell_ids = array_map( 'absint', explode( ',', $sellkit_upsell_ids ) );
-			$list       = array_map( 'absint', self::upsell_downsell_ids_of_funnel( $checkout_id ) );
-			$accepted   = self::get_accepted_upsells();
+		if ( ! empty( $accepted ) ) {
+			$list = array_map( 'absint', self::upsell_downsell_ids_of_funnel( $checkout_id ) );
 
-			if ( ! empty( $list ) ) {
-				foreach ( $upsell_ids as $id ) {
-
-					// Only apply offers of this funnel that the visitor actually accepted in this session.
-					if ( in_array( $id, $list, true ) && in_array( $id, $accepted, true ) ) {
-						self::applay_upsell_downsell_discount( $id );
-					}
+			foreach ( $accepted as $id ) {
+				// Only apply offers of this funnel.
+				if ( in_array( $id, $list, true ) ) {
+					self::applay_upsell_downsell_discount( $id );
 				}
 			}
 		}
@@ -1792,7 +1784,7 @@ class Global_Hooks {
 	 */
 	public function add_item_to_order_details( $order ) {
 		$order_id       = $order->get_id();
-		$custom_fields  = get_post_meta( $order_id, 'sellkit_checkout_widget_custom_field_of_order', true );
+		$custom_fields  = $order->get_meta( 'sellkit_checkout_widget_custom_field_of_order', true );
 		$current_action = current_action();
 
 		if ( empty( $custom_fields ) || ! is_array( $custom_fields ) ) {
@@ -1817,7 +1809,7 @@ class Global_Hooks {
 			) {
 				?>
 					<h3><?php echo esc_html( $label ); ?></h3>
-					<div><?php echo esc_html( get_post_meta( $order_id, $key_name, true ) ); ?></div>
+					<div><?php echo esc_html( $order->get_meta( $key_name, true ) ); ?></div>
 				<?php
 			}
 
@@ -1827,7 +1819,7 @@ class Global_Hooks {
 			) {
 				?>
 					<h3><?php echo esc_html( $label ); ?></h3>
-					<div><?php echo esc_html( get_post_meta( $order_id, $key_name, true ) ); ?></div>
+					<div><?php echo esc_html( $order->get_meta( $key_name, true ) ); ?></div>
 				<?php
 			}
 		}

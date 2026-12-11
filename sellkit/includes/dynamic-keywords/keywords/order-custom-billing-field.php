@@ -45,6 +45,6 @@ class Order_Custom_Billing_Field extends Tag_Base {
 
 		$meta_key = 'billing_' . $attributes['field'];
 
-		return get_post_meta( self::$order->get_id(), $meta_key, true );
+		return self::$order->get_meta( $meta_key, true );
 	}
 }

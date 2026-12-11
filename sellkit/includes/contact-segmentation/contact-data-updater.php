@@ -374,8 +374,8 @@ class Contact_Data_Updater {
 
 		$args = [
 			'customer_id' => $current_user->ID,
-			'post_status' => 'completed',
-			'post_type' => 'shop_order',
+			'status' => 'completed',
+			'type' => 'shop_order',
 			'limit' => -1,
 			'orderby' => 'id',
 			'order' => 'DESC',
@@ -441,10 +441,10 @@ class Contact_Data_Updater {
 	 * @param string $order_id Order id.
 	 */
 	public static function force_update_data( $order_id ) {
-		$user_id = get_post_meta( $order_id, '_customer_user', true );
+		$order   = wc_get_order( $order_id );
+		$user_id = $order ? $order->get_customer_id() : 0;
 
-		if ( empty( $user_id ) ) {
-			$order   = wc_get_order( $order_id );
+		if ( empty( $user_id ) && $order ) {
 			$user    = $order->get_billing_email();
 			$user_id = email_exists( $user );
 		}

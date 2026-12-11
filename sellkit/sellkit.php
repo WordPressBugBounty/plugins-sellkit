@@ -3,7 +3,7 @@
  * Plugin Name: SellKit - Funnel builder and checkout optimizer for WooCommerce to sell more, faster
  * Plugin URI: https://getsellkit.com/
  * Description: Build unlimited sales funnels, one-click order bumps and upsells, custom thank you pages, and more. The free version of SellKit also offers a huge round of features to optimize your WooCommerce store: build and style single or multi-step checkout pages with advanced styling options. Add, remove & reorder form fields. Fasten the form submission process with pre-populated form data, Instant form validation, and removing cart page. All this and more is 100% free and for an unlimited number of sites.
- * Version: 2.9.0
+ * Version: 2.9.1
  * Author: Artbees
  * Author URI: https://artbees.net
  * Text Domain: sellkit
@@ -740,3 +740,17 @@ if ( ! function_exists( 'sellkit' ) ) {
  * @since 1.1.0
  */
 sellkit();
+
+/**
+ * Declare compatibility with WooCommerce High-Performance Order Storage (HPOS).
+ *
+ * Order data is read and written through the WC_Order API, so it works with
+ * both the posts tables and WooCommerce's own order tables.
+ *
+ * @since 2.9.1
+ */
+add_action( 'before_woocommerce_init', function() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+} );

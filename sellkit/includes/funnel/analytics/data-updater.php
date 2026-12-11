@@ -196,15 +196,18 @@ class Data_Updater {
 
 		$table = $wpdb->prefix . Database::DATABASE_PREFIX . 'applied_funnel';
 
-		$sql = "UPDATE `$table` SET `orders` = %d, revenue = %d WHERE funnel_id = %d AND applied_at > %s";
+		// The revenue column is a VARCHAR; store it as a decimal string so cents are kept.
+		$sql = "UPDATE `$table` SET `orders` = %d, revenue = %s WHERE funnel_id = %d AND applied_at > %s";
 
 		if ( empty( $data['revenue'] ) ) {
 			$data['revenue'] = 0;
 		}
 
+		$revenue = wc_format_decimal( (float) $data['revenue'] + (float) $order->get_total(), wc_get_price_decimals() );
+
 		//phpcs:disable
 		$wpdb->query(
-			$wpdb->prepare( $sql, $data[ 'orders' ] + 1, $data[ 'revenue' ] + $order->get_total(), $this->funnel_id, $this->today_min_time )
+			$wpdb->prepare( $sql, $data[ 'orders' ] + 1, $revenue, $this->funnel_id, $this->today_min_time )
 		);
 
 		if ( 'upsell' === $type ) {

@@ -617,19 +617,21 @@ class Local_Hooks {
 
 			add_action( 'sellkit-checkout-after-coupon-form-ajax', [ Helper::instance(), 'editor_mode_extra_js' ] );
 
-			// Let coupon form to be viewable in editor mode.
-			add_action( 'sellkit-checkout-widget-custom-coupon-form', function() use ( $settings ) {
-				Global_Hooks::instance()->coupon_form( $settings );
-			} );
+			// Let coupon form to be viewable in editor mode, for the checkout refresh in the editor. When the editor renders
+			// the widget, Checkout::editor_mode() already adds the form; a second one would show it twice.
+			if ( array_key_exists( 'sellkit-elementor-editor-mode', $posted_data ) ) {
+				add_action( 'sellkit-checkout-widget-custom-coupon-form', function() use ( $settings ) {
+					Global_Hooks::instance()->coupon_form( $settings );
+				} );
+			}
 
 			// Improve UI issue in the editor for the order summary input.
 			add_filter( 'woocommerce_cart_item_class', function( $default ) use ( $settings, $posted_data ) {
 				$default = str_replace( 'product-title-one-row', '', $default );
 
 				if (
-					! array_key_exists( 'show_cart_edit', $settings ) ||
-					array_key_exists( 'bundle-products-force', $posted_data ) ||
-					empty( $settings['show_cart_edit'] )
+					! Helper::is_switcher_on( $settings, 'show_cart_edit' ) ||
+					array_key_exists( 'bundle-products-force', $posted_data )
 				) {
 					$default .= ' product-title-one-row';
 				}
@@ -643,7 +645,7 @@ class Local_Hooks {
 		if ( wp_doing_ajax() ) {
 			// Hide order item images.
 			add_filter( 'sellkit/includes/elementor/modules/checkout/product-image', function( $img_html ) use ( $settings ) {
-				if ( ! array_key_exists( 'order_summary_show_image', $settings ) ) {
+				if ( Helper::is_switcher_on( $settings, 'order_summary_show_image' ) ) {
 					return $img_html;
 				}
 
@@ -651,7 +653,7 @@ class Local_Hooks {
 			} );
 
 			add_filter( 'sellkit-checkout-cart-item', function( $cart_item ) use ( $settings ) {
-				if ( ! array_key_exists( 'show_cart_items', $settings ) ) {
+				if ( Helper::is_switcher_on( $settings, 'show_cart_items' ) ) {
 					return $cart_item;
 				}
 
@@ -659,7 +661,7 @@ class Local_Hooks {
 			} );
 
 			// Disable order item quantity input.
-			if ( array_key_exists( 'show_cart_edit', $settings ) || array_key_exists( 'bundle-products-force', $posted_data ) ) {
+			if ( ! Helper::is_switcher_on( $settings, 'show_cart_edit' ) || array_key_exists( 'bundle-products-force', $posted_data ) ) {
 				add_filter( 'sellkit-checkout-widget-disable-quantity', [ Helper::instance(), 'checkout_order_hidden_quantity' ], 10, 2 );
 
 				add_filter( 'woocommerce_cart_item_class', function( $default ) {
@@ -672,7 +674,7 @@ class Local_Hooks {
 			} );
 
 			add_filter( 'woocommerce_cart_ready_to_calc_shipping', function() use ( $settings ) {
-				if ( ! array_key_exists( 'show_shipping_method', $settings ) ) {
+				if ( Helper::is_switcher_on( $settings, 'show_shipping_method' ) ) {
 					return true;
 				}
 
@@ -781,11 +783,14 @@ class Local_Hooks {
 	 */
 	public static function form( $settings ) {
 		$class = 'sellkit-custom-coupon-form-d-none';
-		if ( ! array_key_exists( 'coupon_field_type', $settings ) || 'normal' === $settings['coupon_field_type'] ) {
+		$is_collapsible = isset( $settings['coupon_field_type'] ) && 'collapsible' === $settings['coupon_field_type'];
+
+		// Any value other than "collapsible" (missing, "normal" or unknown) shows the normal form.
+		if ( ! $is_collapsible ) {
 			$class = 'sellkit-normal-coupon-form';
 		}
 		?>
-			<?php if ( array_key_exists( 'coupon_field_type', $settings ) && 'collapsible' === $settings['coupon_field_type'] ) : ?>
+			<?php if ( $is_collapsible ) : ?>
 				<span id="copoun_toggle" class="copoun_toggle sellkit-coupon-toggle sellkit-checkout-widget-links">
 					<?php echo esc_html__( 'Have a coupon? Click here to enter your code', 'sellkit' ); ?>
 				</span>

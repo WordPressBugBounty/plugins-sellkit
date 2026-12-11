@@ -82,7 +82,8 @@ class Payment_Method extends Item_Base {
 			?>
 			>
 			<?php
-				echo esc_html( $order_data['payment_method'] );
+				// Show the gateway title customers saw at checkout, e.g. "Direct bank transfer", not its ID ("bacs").
+				echo esc_html( ! empty( $order_data['payment_method_title'] ) ? $order_data['payment_method_title'] : $order_data['payment_method'] );
 			?>
 		</strong>
 		<?php

@@ -82,7 +82,9 @@ class Shipping_Method extends Item_Base {
 			?>
 			>
 			<?php
-				echo esc_html( $order_data['payment_method_title'] );
+				$order = wc_get_order( $order_data['id'] );
+
+				echo esc_html( $order ? $order->get_shipping_method() : '' );
 			?>
 		</strong>
 		<?php

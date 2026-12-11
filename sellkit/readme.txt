@@ -4,7 +4,7 @@ Donate link: https://getsellkit.com/
 Tags: checkout optimizer, optimized checkout, sales funnel, smart coupon, checkout alert
 Requires at least: 5.6
 Tested up to: 7.1
-Stable tag: 2.9.0
+Stable tag: 2.9.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -275,6 +275,15 @@ Main functionalities are only compatible with Elementor and Gutenberg at the mom
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 
 == Changelog ==
+
+= 2.9.1 - 2026-12-10 =
+ * Improved Checkout Functionality on Ajax Call.
+ * Improved upsell/downsell to apply its discount.
+ * Improved the checkout widget to prevent saving orders with empty billing/shipping addresses.
+ * Improved SellKit funnel analytics to keep cents on funnel revenue.
+ * Improved one-page checkout to support two column.
+ * Improved Order Details widget to shows shipping method label and displays the currency for [sellkit-order-total].
+ * Compatible Thank-you step with WPML.
 
 = 2.9.0 - 2026-12-03 =
  * Added `Default Billing Address` option to Checkout widget.

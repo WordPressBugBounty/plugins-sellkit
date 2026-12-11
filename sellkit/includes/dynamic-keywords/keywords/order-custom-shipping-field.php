@@ -45,6 +45,6 @@ class Order_Custom_Shipping_Field extends Tag_Base {
 
 		$meta_key = 'shipping_' . $attributes['field'];
 
-		return get_post_meta( self::$order->get_id(), $meta_key, true );
+		return self::$order->get_meta( $meta_key, true );
 	}
 }

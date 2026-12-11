@@ -90,6 +90,23 @@ class Settings_Controls extends \Sellkit_Elementor_Checkout_Widget {
 		);
 
 		$this->add_control(
+			'one_page_columns',
+			[
+				'label'       => esc_html__( 'Columns', 'sellkit' ),
+				'type'        => 'select',
+				'default'     => 'one',
+				'options'     => [
+					'one' => esc_html__( 'One', 'sellkit' ),
+					'two' => esc_html__( 'Two', 'sellkit' ),
+				],
+				'description' => esc_html__( 'Two columns show the order summary beside the form on desktop. Tablet and mobile stay in one column.', 'sellkit' ),
+				'condition'   => [
+					'layout-type' => 'one-page',
+				],
+			]
+		);
+
+		$this->add_control(
 			'show_cart_items',
 			[
 				'label'        => esc_html__( 'Cart Items', 'sellkit' ),

@@ -46,7 +46,10 @@ class Woocommerce_Orders extends Notice_Base {
 
 		$current_page = ! empty( $_GET['post_type'] ) ? htmlentities( wp_unslash( $_GET['post_type'] ) ) : ''; // phpcs:ignore
 
-		if ( 'shop_order' === $current_page ) {
+		// The orders page is wc-orders when WooCommerce stores orders in its own tables (HPOS).
+		$current_admin_page = ! empty( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore
+
+		if ( 'shop_order' === $current_page || 'wc-orders' === $current_admin_page ) {
 			return true;
 		}
 

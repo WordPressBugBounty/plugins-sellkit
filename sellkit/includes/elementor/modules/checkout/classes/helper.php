@@ -30,6 +30,27 @@ class Helper {
 	 * @since   NEXT
 	 * @return  object
 	 */
+	/**
+	 * Whether a switcher control is on in raw saved widget settings.
+	 *
+	 * Elementor stores a control only when it differs from its default, so a
+	 * missing key means the default. A stored value is read as is, so a
+	 * switcher saved explicitly as "yes" stays on.
+	 *
+	 * @param array  $settings Raw or display widget settings.
+	 * @param string $key      Control name.
+	 * @param string $default  Control default, "yes" or "".
+	 * @return bool
+	 * @since 2.9.1
+	 */
+	public static function is_switcher_on( $settings, $key, $default = 'yes' ) {
+		if ( ! is_array( $settings ) || ! array_key_exists( $key, $settings ) ) {
+			return 'yes' === $default;
+		}
+
+		return 'yes' === $settings[ $key ];
+	}
+
 	public static function instance() {
 		if ( null === self::$instance ) {
 			self::$instance = new self();
@@ -89,6 +110,10 @@ class Helper {
 	 */
 	public function get_user_defined_fields_slug( $user_defined_fields, $type ) {
 		$fields = [];
+
+		if ( ! is_array( $user_defined_fields ) ) {
+			return $fields;
+		}
 
 		foreach ( $user_defined_fields as $field ) {
 			if ( isset( $field[ $type ] ) ) {
@@ -431,6 +456,11 @@ class Helper {
 	public function save_user_defined_fields( $shipping_fields, $billing_fields, $order_id ) {
 		// We store saved fields in this array and save keys as a meta for this order, to use it later.
 		$saved_fields = [];
+		$order        = wc_get_order( $order_id );
+
+		if ( ! $order ) {
+			return;
+		}
 
 		foreach ( $shipping_fields as $field ) {
 			if ( empty( $field['shipping_custom_id'] ) ) {
@@ -448,7 +478,7 @@ class Helper {
 
 			// Some user defined field might be not required ( & empty ). so again we check if field is has value save it.
 			if ( ! empty( $value ) ) { // phpcs:ignore
-				update_post_meta( $order_id, $final_name, sanitize_text_field( $value ) ); // phpcs:ignore
+				$order->update_meta_data( $final_name, sanitize_text_field( $value ) ); // phpcs:ignore
 				array_push( $saved_fields, $item );
 			}
 		}
@@ -469,14 +499,15 @@ class Helper {
 
 			// Some user defined field might be not required ( & empty ). so again we check if field has value save it.
 			if ( ! empty( $value ) ) { // phpcs:ignore
-				update_post_meta( $order_id, $final_name, sanitize_text_field( $value ) ); // phpcs:ignore
+				$order->update_meta_data( $final_name, sanitize_text_field( $value ) ); // phpcs:ignore
 				array_push( $saved_fields, $item );
 			}
 		}
 
 		// Save id of those custom fields that are validate and has value as an meta for order to be used later.
 		if ( count( $saved_fields ) > 0 ) {
-			update_post_meta( $order_id, 'sellkit_checkout_widget_custom_field_of_order', $saved_fields );
+			$order->update_meta_data( 'sellkit_checkout_widget_custom_field_of_order', $saved_fields );
+			$order->save();
 		}
 	}
 
@@ -588,7 +619,44 @@ class Helper {
 
 		$settings = $form['settings'];
 
+		// Elementor stores a repeater only when it differs from its default, or when the widget was
+		// saved in the editor. Imported or scripted checkouts can lack the field lists, and the
+		// address hooks would then drop every billing and shipping field from the order.
+		foreach ( [ 'billing_list', 'shipping_list' ] as $list ) {
+			if ( empty( $settings[ $list ] ) || ! is_array( $settings[ $list ] ) ) {
+				$settings[ $list ] = $this->get_checkout_control_default( $list );
+			}
+		}
+
 		return $settings;
+	}
+
+	/**
+	 * Default value of a SellKit Checkout widget control.
+	 *
+	 * @param string $control Control name.
+	 * @return array
+	 * @since 2.9.1
+	 */
+	private function get_checkout_control_default( $control ) {
+		static $defaults = [];
+
+		if ( array_key_exists( $control, $defaults ) ) {
+			return $defaults[ $control ];
+		}
+
+		$defaults[ $control ] = [];
+		$widget               = Elementor::$instance->widgets_manager->get_widget_types( 'sellkit-checkout' );
+
+		if ( $widget ) {
+			$controls = $widget->get_controls();
+
+			if ( isset( $controls[ $control ]['default'] ) && is_array( $controls[ $control ]['default'] ) ) {
+				$defaults[ $control ] = $controls[ $control ]['default'];
+			}
+		}
+
+		return $defaults[ $control ];
 	}
 
 	/**

@@ -2,6 +2,14 @@
 
 class Order_Total extends Tag_Base {
 	/**
+	 * The value is a formatted price (wc_price) markup; it is passed through wp_kses_post.
+	 *
+	 * @since 2.9.1
+	 * @var bool
+	 */
+	public $allows_html = true;
+
+	/**
 	 * Get class id.
 	 *
 	 * @return string
@@ -23,6 +31,10 @@ class Order_Total extends Tag_Base {
 	/**
 	 * Render true content.
 	 *
+	 * Prints the total in the order's currency, e.g. "$50.00". Use format="number"
+	 * for the bare amount ("50.00"), e.g. inside a URL or a tracking snippet.
+	 *
+	 * @param array $atts array of shortcode arguments.
 	 * @return string
 	 */
 	public function render_content( $atts ) {
@@ -34,6 +46,10 @@ class Order_Total extends Tag_Base {
 
 		$order_data = self::$order->get_data();
 
-		return $order_data['total'];
+		if ( is_array( $atts ) && isset( $atts['format'] ) && 'number' === $atts['format'] ) {
+			return $order_data['total'];
+		}
+
+		return wc_price( $order_data['total'], [ 'currency' => self::$order->get_currency() ] );
 	}
 }
